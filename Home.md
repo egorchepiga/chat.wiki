@@ -11,11 +11,11 @@
 var socket = io.connect('http://"server_address":3000');
 ```
 
-#R egistration #
+# Registration #
 
 For registration need to send event *"register"* which 4 parameters *{login, pass, firstName, lastName}* and in callback you get information *{ registration: {true - if all OK; false - if have error}, data(text result)/info(text error)}*
 
-** Example: **
+**Example:**
 
 ```
 Socket.emit("register", {login, pass, firstName, lastName}, function(callback){
