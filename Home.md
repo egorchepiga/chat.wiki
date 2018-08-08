@@ -44,7 +44,7 @@ socket.emit('login', { login: login, password: pass},
 
 При любом обновлении страницы (=>обновление сокета) нужно отправлять серверу свой токеy. В callback возвращается информация о друзях, ваш id, ...
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('session information', {sendFrom: getUsername()}, (callback) => {
@@ -66,7 +66,7 @@ socket.emit('session information', {sendFrom: getUsername()}, (callback) => {
 
 Для загрузки существующих диалогов отправляем токен, в callback получаем массив диалогов со структурой id, name, где id - id диалога, name - название диалога
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('loadRoom', getUsername(), function (callback) {
@@ -82,7 +82,7 @@ socket.emit('loadRoom', getUsername(), function (callback) {
 При безуспешном создании диалога получаем success: false и такую структуру {success, info }
 в info краткое описание проблемы. («Room is already created» / «Server-side error»)
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('addConversation', {users: users, name: name, token: Your token}, function (callback) {
@@ -100,7 +100,7 @@ socket.emit('addConversation', {users: users, name: name, token: Your token}, fu
 * примечание: 
 При удалении диалога выбранный диалог удалиться лишь у удаляемого, у других юзеров, находящихся в диалоге, данный диалог останется. * 
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('deleteConversation', {room: id_room, token: myToken}, function (callback) {
@@ -118,7 +118,7 @@ socket.emit('deleteConversation', {room: id_room, token: myToken}, function (cal
 
 Чтобы добавить пользователя в друзья нужно отправить сокет с событием addFriends с параметрами user — логин добавляемого пользователя, token — ваш токен, 
  
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('addFriend', {token: YourToken, friend}, (callback)=>{
@@ -135,7 +135,7 @@ socket.emit('addFriend', {token: YourToken, friend}, (callback)=>{
 
 Чтобы загрузить список друзей нужно отправить сокет с событием Session information с параметрами token — ваш токен, в callback получите массив друзей. 
 
-** Example: **  
+**Example:**  
 
 * смотрите оглавление Session information *
 
@@ -144,9 +144,9 @@ socket.emit('addFriend', {token: YourToken, friend}, (callback)=>{
 Чтобы вывести друзей находящихся в сети, необходимо отправить сокет с событие online без параметров, в сокет с таким же событием (online) придет получите данные пользователя, находящегося онлайн. 
 
 * примечание: 
- « socket.on('online'.. »  вызывается сервером каждый раз, когда друг появляется в онлайн, так же приходит не массив пользователей онлайн. Вызывается столько раз, сколько пользователей онлайн.* 
+ « socket.on('online'.. »  вызывается сервером каждый раз, когда друг появляется в онлайн, так же приходит не массив пользователей онлайн. Вызывается столько раз, сколько пользователей онлайн. * 
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('online'); //говорим, что мы онлайн, и что хотим знать кто еще онлайн
@@ -161,7 +161,7 @@ socket.on('online', (data) => {
 
 Чтобы отметить друга как offline необходимо написать сокет прослушивающий событие offline, на который, в случае дисконетка/выходы друга из сети, придет id и login последнего  
 
-** Example: **
+**Example:**
  
 ```
 socket.on('offline', (data) => {
@@ -182,9 +182,9 @@ idRoom — id диалога, messageText — сообщение, token — ва
 * примечание: *
 * Имеется поддержка определение и преобразование ссылки на .jpg и .png, в случае, если ссылка определилась, то в  data будет  data.attachment c параметрами  id (id сообщения), sendFrom (отправитель, в данном примере вы), imgpath (путь к изображению на сервере), date (дата время отправки смс).
 При обычном смс  приходит data с параметрами id (id сообщения), sendFrom (отправитель, в данном примере вы), message (текст сообщения), date (дата время отправки смс). API поддерживает распознование ссылки среди текста, в таком случае в data буде 
-и data.message, и  data.attachment.*
+и data.message, и  data.attachment. *
 
-** Example: **  
+**Example:**  
 
 ```
 socket.emit('message', {room, message, sendFrom}, function (callback) {
