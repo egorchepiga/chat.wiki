@@ -11,7 +11,7 @@
 # Connection #
 
 ```
-#!js
+# !js
 var socket = io.connect('http://"server_address":3000');
 ```
 
@@ -106,7 +106,7 @@ socket.emit('addConversation', {users: users, name: name, token: Your token}, fu
 
 ```
 
-##Удаление диалогов##
+## Удаление диалогов ##
 
 Для удаление существующего диалога, необходимо отправить сокет с событием  deleteConversation, в параметрах указать id диалога и свой токен, в callback вернется обновленный список диалогов, без удаленного. 	
 
