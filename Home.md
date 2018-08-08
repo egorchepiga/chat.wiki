@@ -11,7 +11,7 @@
 # Connection #
 
 ```
-# !js
+#! js
 var socket = io.connect('http://"server_address":3000');
 ```
 
